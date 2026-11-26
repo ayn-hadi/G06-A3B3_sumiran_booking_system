@@ -1,0 +1,36 @@
+debug desktop SARAWAK · KUCHING · THE GREAT OUTDOORS
+Stay a little
+closer to nature.
+
+Discover rustic glamping, open-air sites, nature dining and unforgettable nights under the trees. Build an entire camp experience in one easy reservation.
+
+Create Your Stay ↗
+Explore the accommodation
+✦ Authentic campsite photog []
+STYLES {'background': 'rgb(20, 56, 46)', 'color': 'rgb(255, 255, 255)', 'root': '#14382e'}
+desktop home Stay a littlecloser to nature. overflow False errors []
+desktop stays Find your perfect basecamp. overflow False
+desktop equipment Pack light. Rest easy. overflow False
+desktop food A good meal, outdoors. overflow False
+desktop plan Let's make a booking. overflow False
+desktop wallet Your journey, one QR away. overflow False
+desktop guide Your pocket companion. overflow False
+desktop staff Staff & administrator desk. overflow False
+debug phone SARAWAK · KUCHING · THE GREAT OUTDOORS
+Stay a little
+closer to nature.
+
+Discover rustic glamping, open-air sites, nature dining and unforgettable nights under the trees. Build an entire camp experience in one easy reservation.
+
+Create Your Stay ↗
+Explore the accommodation
+✦ Authentic campsite photog []
+STYLES {'background': 'rgb(20, 56, 46)', 'color': 'rgb(255, 255, 255)', 'root': '#14382e'}
+phone home Stay a littlecloser to nature. overflow False errors []
+phone stays Find your perfect basecamp. overflow False
+phone equipment Pack light. Rest easy. overflow False
+phone food A good meal, outdoors. overflow False
+phone plan Let's make a booking. overflow False
+phone wallet Your journey, one QR away. overflow False
+phone guide Your pocket companion. overflow False
+phone staff Staff & administrator desk. overflow False

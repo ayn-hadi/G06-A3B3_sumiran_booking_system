@@ -1,0 +1,20 @@
+SUMIRAN NATURESTAY - MAINFILE & REAL PHOTO EDITION V2
+====================================================
+
+1. Extract this entire project folder.
+2. Install dependencies: python -m pip install -r requirements.txt
+3. Run: python main.py
+   Chrome opens automatically when installed. Otherwise the default browser opens.
+   On Windows you can instead double-click START_WINDOWS_CHROME.bat.
+4. To connect a phone: stop the server, then run python main.py --lan
+   Keep the PC and phone on the same reachable Wi-Fi; scan the connection QR from My QR Pass.
+5. Create user accounts for staff/admin:
+   python main.py --setup-staff
+   python main.py --setup-admin
+6. Open REAL PHOTOS in the top navigation for genuine Sumiran images and credits.
+   Images are linked to official / resort-listed sources and need internet access.
+   For offline use place permission-cleared real photos in static/assets/pictures/.
+7. Digital payment and counter payment are simulations: NO real money charged.
+8. The booking system is NOT connected to Sumiran's live availability.
+
+Automated QA: python -m unittest discover -s tests -v

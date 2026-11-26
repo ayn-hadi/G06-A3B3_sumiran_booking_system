@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="Nature illustration — real photo requires internet access">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#214d42"/><stop offset="1" stop-color="#85a57a"/></linearGradient><linearGradient id="hill" x2="0" y2="1"><stop stop-color="#4a8465"/><stop offset="1" stop-color="#214c39"/></linearGradient></defs>
+  <rect width="1200" height="760" fill="url(#sky)"/>
+  <circle cx="948" cy="158" r="91" fill="#f0ce83" opacity=".9"/>
+  <path d="M0 545Q205 348 398 510T890 467T1200 495V760H0Z" fill="#59836c" opacity=".78"/>
+  <path d="M0 598Q310 430 535 598T1200 532V760H0Z" fill="url(#hill)"/>
+  <g fill="#183f32" opacity=".93"><path d="M86 594V230l-34 67 34-145 34 145-34-67v364Zm15-80 68-136-66 61V514Z"/><path d="M1080 635V203l-41 86 41-175 44 175-44-86v432Z"/><path d="M1124 622V334l-32 52 32-116 31 116-31-52v288Z"/><path d="M200 680V355l-27 52 27-104 27 104-27-52v325Z"/></g>
+  <path d="M359 625l205-244 206 244z" fill="#e2cc96" opacity=".8"/><path d="M464 625l100-126 102 126z" fill="#234d3d" opacity=".85"/>
+  <rect y="670" width="1200" height="90" fill="#163b30" opacity=".9"/>
+  <text x="600" y="706" font-family="Arial,sans-serif" font-size="22" text-anchor="middle" fill="#f1e6c2" font-weight="700" letter-spacing="3">IMAGE AVAILABLE ONLINE</text>
+  <text x="600" y="733" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#d6e5d3">Illustrated placeholder · verified original photo is credited beside this image</text>
+</svg>
