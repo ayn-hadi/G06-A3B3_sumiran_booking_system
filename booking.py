@@ -1,5 +1,3 @@
-"""Booking management for Sumiran Eco Camp."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -7,10 +5,8 @@ from typing import Any
 
 from exceptions import BookingConflictError, InvalidBookingInputError
 
-
 @dataclass
 class Booking:  # [R1] Class & object representing a camp reservation
-    """Represents a reservation made by a visitor for an accommodation or add-ons."""
 
     total_bookings: int = field(default=0, init=False, repr=False)  # [R2] Class attribute counter
 
@@ -23,7 +19,7 @@ class Booking:  # [R1] Class & object representing a camp reservation
     rating: int = 3
     status: str = "CONFIRMED"
 
-    def __post_init__(self) -> None:  # [R2] Constructor / state initialisation
+    def __post_init__(self) -> None:  # [R2] Constructor / initialisation
         self.booking_id = self.validate_booking_id(self.booking_id)
         self.nights = self._validate_positive_int(self.nights, "Nights")
         self.guests = self._validate_positive_int(self.guests, "Guests")
@@ -31,7 +27,7 @@ class Booking:  # [R1] Class & object representing a camp reservation
             raise InvalidBookingInputError("Rating must be between 1 and 5.")
         Booking.total_bookings += 1
 
-    @staticmethod  # [R7] Static method validating/formatting booking IDs
+    @staticmethod  # [R7] Formatting booking IDs
     def validate_booking_id(booking_id: str) -> str:
         """Validate and normalize a booking reference ID."""
         cleaned = booking_id.strip().upper()
