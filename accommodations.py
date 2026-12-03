@@ -89,16 +89,3 @@ class Tents(Accommodation):
             stay = STAYS[keys]
             print(f"- {stay.name}: RM {stay.price_sen / 100:.2f}/night (Max {stay.capacity} guests)")
 
-if __name__ == "__main__":
-    print("=== Testing My Accommodation Code ===")
-
-    # 1. Create a Rooms object and a Tents object using your exact parameters
-    room = Rooms("R01", "Air-Conditioned Room", 160.0, 2, 2)
-    tent = Tents("T01", "Modern Tent", 60.0, 2, "Modern")
-
-    print(" ")
-    print("--- Room Types from Catalog ---")
-    room.display_room_types()
-
-    print("\n--- Tent Types from Catalog ---")
-    tent.display_tent_types()
