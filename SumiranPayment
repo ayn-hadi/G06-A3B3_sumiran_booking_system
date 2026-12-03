@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
-class BookingError (ValueError): 
-    pass
+from catalog import BookingError
 
 class Payment(ABC): #R10 [DNA-A]
     """ Base class for all payment methods"""
@@ -10,9 +9,9 @@ class Payment(ABC): #R10 [DNA-A]
     def __init__ (self, reference, amount_sen, rating = 3):
         """ Initialize booking reference, amount in sen, and ranting (1-5)."""
         if not reference:
-            raise BookingError ("Reference cant be empty")
+            raise BookingError ("Reference cant be empty") #[R8]
         if rating < 1 or rating > 5 :
-            raise BookingError (" Rating need to be between 1 and 5")
+            raise BookingError (" Rating need to be between 1 and 5") #[R8]
 
         self.reference = reference
         self.amount_sen = amount_sen #@.setter [R3]
@@ -27,7 +26,7 @@ class Payment(ABC): #R10 [DNA-A]
     @amount_sen.setter
     def amount_sen(self, value):
         if value <= 0:
-            raise BookingError ("Amount cannot be less than 0 / invalid payment amount")
+            raise BookingError ("Amount cannot be less than 0 / invalid payment amount") #[R8]
         self._amount_sen = value
 
     #DNA-B Rating
@@ -52,7 +51,7 @@ class BankTransfer(Payment):
         # [R5]Construct using super()
         super().__init__(reference, amount_sen, rating)
         if not bank_ref:
-            raise BookingError ("Bank reference is requited")
+            raise BookingError ("Bank reference is requited") #[R8]
         self.bank_ref = bank_ref
 
     #[R6] Override process_payment() - Polymorphism
@@ -76,7 +75,7 @@ class Cash(Payment):
     def process_payment(self):
             total = self.total_amount() #[DNA-B]
             if self.cash_received < total:
-                raise BookingError("Insufficient cash received")
+                raise BookingError("Insufficient cash received") #[R8]
             return {
                 "reference": self.reference,
                 "method": "Cash",
