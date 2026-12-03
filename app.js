@@ -13,6 +13,7 @@ function plusDays(v,n){let d=new Date(v+'T12:00:00');d.setDate(d.getDate()+n);re
 function media(id){return state.catalog.media[id]||state.catalog.media.glamping}
 function img(id,alt,cls=''){const m=media(id);return `<img class="${cls}" data-real-photo="true" data-photo-source="${esc(m.source)}" loading="lazy" src="${esc(m.src)}" alt="${esc(alt)}" decoding="async">`}
 function credit(id){const m=media(id);return `<div class="photo-credit">Photo: ${esc(m.credit)} · <a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">source ↗</a></div>`}
+// [R9] Menu navigation validation
 function setPage(page){
   const validPages = [
     'home', 'stays', 'gallery',
