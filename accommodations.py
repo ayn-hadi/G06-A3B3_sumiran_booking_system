@@ -13,15 +13,26 @@ class Accommodation(ABC):
         self.price = price
         self.max_capacity = max_capacity
 
+    @classmethod
+    def from_catalog(cls, category):
+        stay = STAYS[category]
+        return cls(
+            unit_id = stay.id,
+            base_name = stay.name,
+            price = stay.price_sen,
+            max_capacity = stay.capacity
+        )
+
     @property
     def price(self):
         return self._price
 
     @price.setter
     def price(self, value):
-        if value < 0:
-            print("Nightly rate must be greater than RM 0.")
-        self._price = value
+        if value > 0:
+            self._price = float(value)
+        else:
+            return InvalidBookingInputError("The nightly rate must be greater than RM 0.")
 
     @property
     def max_capacity(self):
@@ -29,63 +40,56 @@ class Accommodation(ABC):
 
     @max_capacity.setter
     def max_capacity(self, value):
-        if not isinstance(value, int) or value < 1:
-            print("Capacity must be at least 1 guest.")
-        self._max_capacity = value
+        if value > 0 and int(value):
+            self._max_capacity = value
+        else:
+            return InvalidBookingInputError("Capaciy must be at least 1 guests and in a round number")
 
     @abstractmethod
-    def calculate_cost(self, nights):
-        '''Calculate total price for a given number of nights.'''
-        pass
-
-    @abstractmethod
-    def get_facilities(self):
-        '''Return a description of included facilities.'''
+    def room_detail(self):
         pass
 
     @abstractmethod
     def prepare_unit(self):
-        '''Return preparation steps'''
-        pass 
+        pass
 
+    @abstractmethod
+    def calculate_cost(self):
+        pass
 
 class Rooms(Accommodation):
     def __init__(self, unit_id, base_name, price, max_capacity, room_available):
         super().__init__(unit_id, base_name, price, max_capacity)
         self.room_available = room_available
 
-    def calculate_cost(self, pernight):
-        return self.price * pernight
-
-    def get_facilities(self):
-        return f"Indoor room (Max {self.max_capacity} guests)"
+    def room_detail(self):
+        detail = STAYS("hostel", "room")
+        for detail in STAYS([6]):
+            print(detail)
 
     def prepare_unit(self):
         return f"[{self.base_name}] Cleaning room and making beds."
 
-    def display_room_types(self):
-        room_keys = ("room", "hostel")
-        for keys in room_keys:
-            stay = STAYS[keys]
-            print(f"{stay.name}: RM {stay.price_sen / 100:.2f}/night (Max {stay.capacity} guests)")
+    def calculate_cost(self):
+        return 
 
 class Tents(Accommodation):
-    def __init__(self, unit_id, base_name, price, max_capacity, tent_type):
+    def __init__(self,unit_id, base_name, price, max_capacity, tent_types):
         super().__init__(unit_id, base_name, price, max_capacity)
-        self.tent_type = tent_type
+        self.tent_types = tent_types
 
-    def calculate_cost(self, pernight):
-        return self.price * pernight
-
-    def get_facilities(self):
-        return f"{self.tent_type} tent (Max {self.max_capacity} guests)"
-
+    def room_detail(self):
+         detail = STAYS("hostel", "room")
+         for detail in STAYS([6]):
+            print(detail)
+    
     def prepare_unit(self):
-        return f"[{self.base_name}] Checking tent pegs and placing sleeping mats."
+        return f"[{self.base_name}] Cleaning room and making beds."
+    
+    def calculate_cost(self):
+        return 
 
-    def display_tent_types(self):
-        tent_keys = ("modern", "arabian", "small_site", "big_site")
-        for keys in tent_keys:
-            stay = STAYS[keys]
-            print(f"- {stay.name}: RM {stay.price_sen / 100:.2f}/night (Max {stay.capacity} guests)")
 
+
+c = Rooms("room", "Air-Conditioned Room", 160.0, 2, 2)
+c.room_detail()
