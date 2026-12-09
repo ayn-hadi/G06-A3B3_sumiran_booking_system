@@ -29,11 +29,10 @@ class Extra:
 
 STAYS = {
  'glamp': Stay('glamp','Air-Conditioned Glamping',25000,2,12,'Signature stay','A-frame glamping with attached bathroom and air conditioning.','glamping'),
- 'modern': Stay('modern','Modern Tent',6000,2,39,'Simple & cosy','Compact furnished tent with shared bathroom facilities.','camping'),
- 'arabian': Stay('arabian','Arabian Tent',15000,4,6,'Groups','Canvas-style tent for small groups; shared bathroom.','camping'),
- 'cocoon': Stay('cocoon_tent','Cocoon Tent',15000,3,18,'Sturdy and privacy','Spacious and cozy—ideal for couples seeking privacy, comfort, and a peaceful escape in nature.','camping'),
- 'camel': Stay('camel_tent','Camel Tent',15000,4,14,'Quick and easy setup','A practical and comfortable choice for small groups, fitting up to 4 people. Its simple setup makes it perfect for those seeking a hassle-free camping experience, whether you\'re planning a quick weekend escape or a relaxed adventure in nature.','camping'),
- 'mansion': Stay('mansion_tent','Mansion Tent',15000,16,10,'Perfect for families','Fits up to 6 people—perfect for families and can be added to glamping for extra space and comfort.','camping'),
+ 'modern': Stay('modern','Modern Tent',6000,2,39,'Simple & cosy','Compact furnished tent with shared bathroom facilities.','modern'),
+ 'arabian': Stay('arabian','Arabian Tent',15000,4,6,'Groups','Canvas-style tent for small groups; shared bathroom.','arabian'),
+ 'small_site': Stay('small_site','Small Campsite',3000,2,18,'Bring your tent','Reserve the ground space and bring your own camping gear.','campsite'),
+ 'big_site': Stay('big_site','Big Campsite',5000,4,14,'Family pitch','Larger tent pitch for families bringing their own setup.','campsite'),
  'hostel': Stay('hostel','Hostel Darmi',18000,6,9,'Group dormitory','Longhouse-style hostel with shared bathroom. Subject to enquiry.','hostel'),
  'room': Stay('room','Air-Conditioned Room',16000,2,2,'Indoor comfort','Indoor accommodation for two; larger group rooms are quotation-based.','room'),
 }
@@ -55,7 +54,7 @@ MEDIA = {
  'glamping': {'src': 'https://sumiranecocamp.biz.my/__static/ebc259161a02fe95ceb9620c815874ba/dsc02423.jpg', 'credit':'Sumiran Eco Park & Resort official website', 'source':'https://sumiranecocamp.biz.my/'},
  'modern': {'src': 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/680079563.jpg?k=5d63f661f6938ad26adce785602e93f3f9f9dba9e8f83784a4b969ffd9831876&o=', 'credit':'Booking.com listing for Sumiran Eco Park & Resort', 'source':'https://www.booking.com/hotel/my/sumiran-eco-park-amp-resort.html'},
  'arabian': {'src': 'https://escabee.com/storage/roomtypes/oWO5AzgZwDEDu76L7gfDkTrfHdXlx0hNfmyrqV7t.jpg', 'credit':'Escabee, Sumiran Eco Park & Resort listing', 'source':'https://escabee.com/campsites/sumiran-eco-park-resort'},
- 'campsite': {'src': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaDdN_hI8L7J_apBQHzBRE-sXqHm6N8kwBOQQc4oDTyQ&s', 'credit':'Escabee, Sumiran Eco Park & Resort listing', 'source':'https://escabee.com/campsites/sumiran-eco-park-resort'},
+ 'campsite': {'src': 'https://escabee.com/storage/campsites/37QzaZSDKIBzZVPXsh9LdVCJL1MtmuvKmz0t5o5p.jpg', 'credit':'Escabee, Sumiran Eco Park & Resort listing', 'source':'https://escabee.com/campsites/sumiran-eco-park-resort'},
  'hostel': {'src': 'https://sumiranecocamp.biz.my/__static/0a108670f64977d1c6da7eb127fcd5f5/whatsapp-image-2023-11-06-at-10-19-51_-5-a8bbc10.jpg', 'credit':'Sumiran official site; glamping photo used as campsite context, not hostel interior', 'source':'https://sumiranecocamp.biz.my/'},
  'room': {'src': 'https://q-xx.bstatic.com/xdata/images/hotel/max500/680079592.jpg?k=249a7534138118a345961810bfe28441bd339aaf51ecf6cf40f1aa3305999b70&o=', 'credit':'Agoda listing for Sumiran Eco Park & Resort; example A-frame interior, not verified room type', 'source':'https://www.agoda.com/sumiran-eco-park-resort/hotel/kuching-my.html'},
  'interior': {'src': 'https://lbcdn.airpaz.com/hotelimages/3275749/glamping-kuching-6c1e7ec91b33efcc70ac18c5846dae54.jpg', 'credit':'Airpaz Sumiran Eco Park & Resort listing; A-frame glamping interior', 'source':'https://www.airpaz.com/en/hotel/glamping-kuching.3275749'},
