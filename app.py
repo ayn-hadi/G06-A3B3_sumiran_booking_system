@@ -10,6 +10,16 @@ import qrcode
 from catalog import catalog, quote, STAYS, BookingError
 from storage import Repository
 
+try:
+    from accommodations import Rooms, Tents
+    from booking import Booking
+    from payment import BankTransfer, Cash
+    from people import Staff, Visitor
+    from services import CampActivities, DiningOrder
+    _OOP_CLASSES_AVAILABLE = True
+except ImportError:
+    _OOP_CLASSES_AVAILABLE = False
+
 ROOT=Path(__file__).resolve().parent
 DB_FILE=Path(os.environ.get('SUMIRAN_DB',ROOT/'data'/'sumiran.sqlite3'))
 REPO=None
@@ -33,6 +43,51 @@ def public_origin(handler):
     if 'localhost' in host or '127.0.0.1' in host or '0.0.0.0' in host:
         host=f'{lan_ip()}:{handler.server.server_port}'
     return f'{scheme}://{host}'
+
+def oop_classes_summary():
+    if not _OOP_CLASSES_AVAILABLE:
+        return {
+            'dna': 'G06-A3B3',
+            'connected': False,
+            'message': 'One or more OOP modules could not be imported.',
+        }
+
+    visitor = Visitor('V001', 'Aiman Hakim', 'aiman.demo@example.com', '0123456789', 2, 'Near trail')
+    staff = Staff('S001', 'camp_staff', '1234')
+    room = Rooms('R01', 'Air-Conditioned Glamping', 250.0, 2, True)
+    tent = Tents('T01', 'Modern Tent', 60.0, 2, 'Modern')
+    activity = CampActivities('A01', 'Guided Forest Walk', 25.0, pax_count=2)
+    meal = DiningOrder('M01', 'Dinner Set', 'Mi Jawa Sumiran', 14.0, True, pax_count=2)
+
+    booking = Booking(
+        booking_id='SUM-OOP01',
+        visitor=visitor,
+        accommodation=room,
+        nights=2,
+        guests=2,
+        services=[activity, meal],
+        rating=5,
+        status='CONFIRMED',
+    )
+    visitor.place_booking(booking)
+
+    subtotal_sen = int(round(booking.calculate_subtotal() * 100))
+    transfer = BankTransfer('SUM-OOP01', subtotal_sen, 'TXN998877', rating=5)
+    cash = Cash('SUM-OOP02', 12000, 15000, rating=4)
+
+    return {
+        'dna': 'G06-A3B3',
+        'connected': True,
+        'booking_id': booking.booking_id,
+        'visitor_name': booking.visitor.full_name,
+        'staff_username': staff.username,
+        'subtotal_rm': booking.calculate_subtotal(),
+        'room_facilities': room.get_facilities(),
+        'tent_prep': tent.prepare_unit(),
+        'activity_cost_rm': activity.calculate_cost(),
+        'meal_cost_rm': meal.calculate_cost(),
+        'payments': [transfer.process_payment(), cash.process_payment()],
+    }
 
 def public_ticket(d):
     safe=lambda v:html.escape(str(v))
@@ -89,6 +144,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in ('/','/index.html'):return self.static('index.html')
         if path.startswith('/static/'):return self.static(path[len('/static/'):])
         if path=='/api/catalog':return self.response(catalog())
+        if path=='/api/oop-classes':return self.response(oop_classes_summary())
         if path=='/api/connect':return self.response({'url':public_origin(self),'lan_ip':lan_ip(),'note':'A phone must reach this running server on the same trusted Wi-Fi or via public HTTPS.'})
         if path=='/api/connect/qr.png':
             img=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,box_size=12,border=4)
