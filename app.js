@@ -81,7 +81,36 @@ async function handleSubmit(form){const id=form.id;const data=Object.fromEntries
 }
 document.addEventListener('submit',async e=>{if(['bookingForm','lookupForm','loginForm','counterForm','redeemForm'].includes(e.target.id)){e.preventDefault();const btn=e.target.querySelector('button[type="submit"],button:not([type])');if(btn)btn.disabled=true;try{await handleSubmit(e.target)}catch(error){notify(error.message)}finally{if(btn)btn.disabled=false}}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.page){setPage(b.dataset.page);return}if(b.dataset.selectstay){state.selection.stay_id=b.dataset.selectstay;state.selection.units=1;state.selection.guests=Math.min(2,stay(b.dataset.selectstay).capacity);setPage('plan');return}if(b.dataset.step){const[k,id,d]=b.dataset.step.split('|');let max=k==='rentals'?20:50;state.selection[k][id]=Math.min(max,Math.max(0,(state.selection[k][id]||0)+Number(d)));if(!state.selection[k][id])delete state.selection[k][id];render();return}if(b.dataset.chapter){state.chapter=Number(b.dataset.chapter);render();return}if(b.dataset.stopvoice){if('speechSynthesis'in window)window.speechSynthesis.cancel();return}if(b.dataset.speak){if(!('speechSynthesis'in window)){notify('Speech narration is unavailable in this browser.');return}speechSynthesis.cancel();let ch=chapters[state.chapter];let utterance=new SpeechSynthesisUtterance(ch.title+'. '+ch.text+'. '+ch.bullets.join('. '));utterance.lang='en-MY';utterance.rate=.88;utterance.volume=.75;speechSynthesis.speak(utterance);return}if(b.dataset.demopay){b.disabled=true;try{const res=await api('/api/pay-demo',{reference:b.dataset.demopay});notify('Digital DEMO payment confirmed; no money was charged.');if(state.booking){state.booking.reference=res.reference};const box=$('#walletResult');if(box)box.innerHTML=renderTickets(res)}catch(err){notify(err.message)}finally{b.disabled=false}return}if(b.id==='connectionBtn'){try{let result=await api('/api/connect');$('#connectResult').innerHTML=`<p style="color:#f5edce;word-break:break-word">Open this address on your phone: <br><a href="${esc(result.url)}" target="_blank" rel="noopener" style="color:#ffe3a0">${esc(result.url)}</a></p><img width="180" style="border:8px solid white;border-radius:14px" src="/api/connect/qr.png" alt="Connection QR"><p style="font-size:11px">Both devices must be on a reachable Wi-Fi network. Open this QR with your phone Camera.</p>`}catch(error){notify(error.message)}return}if(b.id==='logoutBtn'){state.token='';state.role='';state.staffName='';safeSession.removeItem('sumiran_staff_token');safeSession.removeItem('sumiran_staff_role');safeSession.removeItem('sumiran_staff_name');setPage('staff');return}if(b.id==='refreshStaff'){loadStaff().catch(e=>notify(e.message));return}if(b.dataset.cancel){if(!confirm('Cancel booking '+b.dataset.cancel+'? This is a demonstration action.'))return;try{await api('/api/admin/cancel',{reference:b.dataset.cancel},true);notify('Booking cancelled');await loadStaff()}catch(err){notify(err.message)}return}});
-(async function init(){try{state.catalog=await api('/api/catalog');render()}catch(e){app.innerHTML=`<div class="page-wrap"><h1>Unable to reach the camp system</h1><p>${esc(e.message)}</p><p>Start it with <code>python main.py --lan</code> and reload the page.</p></div>`}})();
+
+async function renderOopClasses(){
+  const panel=$('#oop-classes-panel');
+  if(!panel)return;
+  try{
+    const info=await api('/api/oop-classes');
+    if(!info.connected){
+      panel.innerHTML=`<p class="notice">${esc(info.message||'OOP modules not connected.')}</p>`;
+      return;
+    }
+    panel.innerHTML=`
+      <span class="eyebrow">CONNECTED OOP MODULES · ${esc(info.dna)}</span>
+      <h2 class="section-title">Live OOP Class Integration</h2>
+      <p class="section-intro">
+        Booking <strong>${esc(info.booking_id)}</strong> for <strong>${esc(info.visitor_name)}</strong>
+        (Staff: <strong>${esc(info.staff_username)}</strong>) · Subtotal: <strong>RM ${Number(info.subtotal_rm).toFixed(2)}</strong>.
+      </p>
+      <div class="pills">
+        <span class="pill">${esc(info.room_facilities)}</span>
+        <span class="pill">${esc(info.tent_prep)}</span>
+        <span class="pill">Activity: RM ${Number(info.activity_cost_rm).toFixed(2)}</span>
+        <span class="pill">Meal: RM ${Number(info.meal_cost_rm).toFixed(2)}</span>
+      </div>
+    `;
+  }catch(err){
+    panel.innerHTML=`<p class="notice">${esc(err.message)}</p>`;
+  }
+}
+
+(async function init(){try{state.catalog=await api('/api/catalog');render();renderOopClasses()}catch(e){app.innerHTML=`<div class="page-wrap"><h1>Unable to reach the camp system</h1><p>${esc(e.message)}</p><p>Start it with <code>python main.py --lan</code> and reload the page.</p></div>`}})();
 
 // When a publisher blocks hotlinking, display a source link instead of a fake photograph.
 document.addEventListener('error',event=>{
