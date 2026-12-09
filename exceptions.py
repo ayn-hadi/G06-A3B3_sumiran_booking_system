@@ -1,8 +1,10 @@
-class SumiranG0Error(Exception):  # [R8] Base custom exception (<ThemeWord>G<group no>Error)
-    """Base exception for all Sumiran Eco Camp domain and input errors."""
+class SumiranG06Error(Exception):
+    """Base exception for Sumiran Eco Camp (Group G06-A3B3)."""
 
-class InvalidBookingInputError(SumiranG0Error):  # [R8] Child exception 1
-    """Raised when booking dates, guest counts, or identifiers are invalid."""
 
-class BookingConflictError(SumiranG5Error):  # [R8] Child exception 2
-    """Raised when a booking cannot be completed due to availability or state."""
+class InvalidBookingInputError(SumiranG06Error):
+    """Raised when booking, accommodation, visitor, or payment inputs are invalid."""
+
+
+class BookingConflictError(SumiranG06Error):
+    """Raised when a booking state or availability conflict occurs."""
