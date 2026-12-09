@@ -71,7 +71,7 @@ class Rooms(Accommodation):
         return f"[{self.base_name}] Cleaning room and making beds."
 
     def calculate_cost(self):
-        return 
+        return self.price * max_capacity
 
 class Tents(Accommodation):
     def __init__(self,unit_id, base_name, price, max_capacity, tent_types):
@@ -84,12 +84,11 @@ class Tents(Accommodation):
             print(detail)
     
     def prepare_unit(self):
-        return f"[{self.base_name}] Cleaning room and making beds."
+        return f"[{self.base_name}]: Cleaning room and making beds."
     
     def calculate_cost(self):
-        return 
+        return self.price * max_capacity
 
 
 
-c = Rooms("room", "Air-Conditioned Room", 160.0, 2, 2)
-c.room_detail()
+
