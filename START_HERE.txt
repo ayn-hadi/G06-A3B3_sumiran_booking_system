@@ -1,20 +1,22 @@
-SUMIRAN NATURESTAY - MAINFILE & REAL PHOTO EDITION V2
-====================================================
+SUMIRAN NATURESTAY — V4 PROFESSIONAL BOOKING & OOP STUDIO
+=======================================================
+1. Extract all files into a new folder. Open Sumiran_Jupyter_Launcher.ipynb in Jupyter.
+2. Run the dependency installation cell, then the launch cell. Keep the process running.
+3. Chrome opens the local website. Alternatively run: python main.py --lan
+4. Demo accounts: admin / 1234 and staff / 1234. Only admin can cancel bookings.
+5. Connect phone and computer to the same reachable trusted Wi-Fi or hotspot.
+6. My QR Pass > Show phone connection. Scan with the native Camera app.
+7. Make a fictional booking, select today if open (closed Tuesday), and confirm demo payment.
+8. Scan the guest QR. The mobile ticket shows the actual booking and current validity.
+9. Tap Staff: verify & record admission; sign in and confirm only if valid today.
+10. The Staff desk records the guest, booking, staff username and UTC timestamp. Open or download the PDF receipt. Refresh the guest page to see checked-in status.
+11. OOP Tour: click R1–R10, inspect source, run examples, open related pages and expand the class inventory.
+12. To stop: use the last notebook cell, or Ctrl+C in Terminal.
 
-1. Extract this entire project folder.
-2. Install dependencies: python -m pip install -r requirements.txt
-3. Run: python main.py
-   Chrome opens automatically when installed. Otherwise the default browser opens.
-   On Windows you can instead double-click START_WINDOWS_CHROME.bat.
-4. To connect a phone: stop the server, then run python main.py --lan
-   Keep the PC and phone on the same reachable Wi-Fi; scan the connection QR from My QR Pass.
-5. Create user accounts for staff/admin:
-   python main.py --setup-staff
-   python main.py --setup-admin
-6. Open REAL PHOTOS in the top navigation for genuine Sumiran images and credits.
-   Images are linked to official / resort-listed sources and need internet access.
-   For offline use place permission-cleared real photos in static/assets/pictures/.
-7. Digital payment and counter payment are simulations: NO real money charged.
-8. The booking system is NOT connected to Sumiran's live availability.
+If a phone cannot connect, allow Python through Windows Firewall on PRIVATE networks, check that client isolation is off, and ensure the phone is not using mobile data. If the auto-detected IP is wrong, stop the server and run python main.py --lan --lan-host 192.168.x.x (replace with laptop's Wi-Fi IPv4 from ipconfig). Regenerate QR after IP changes.
 
-Automated QA: python -m unittest discover -s tests -v
+The two reserved demo accounts admin and staff are checked on every server startup and reset to password 1234 if necessary. Other custom account names and booking records are preserved. Never expose these weak passwords or the server to the public internet. Use fictional visitor data. All payments and stock are simulations. Photos are the original credited remote links, requiring internet; no local photos were supplied. If a remote image fails, the original-source link remains available.
+
+QA: python -m unittest discover -s tests -v
+
+V4: Both admin and staff can choose Staff desk > Download customer booking list (PDF). The export includes every booking, contact number, dates, accommodation, guest and admission counts, total and status. Keep the file private. An expired session returns to sign-in. The two demo accounts accept surrounding spaces and username case differences; incorrect passwords are rejected.
