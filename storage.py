@@ -64,12 +64,35 @@ class Repository:
         salt=secrets.token_hex(16);digest=self._hash(password,salt)
         with self.conn() as c:
             c.execute('INSERT INTO users(username,salt,password_hash,role) VALUES(?,?,?,?) ON CONFLICT(username) DO UPDATE SET salt=excluded.salt,password_hash=excluded.password_hash,role=excluded.role', (username,salt,digest,role))
+    def seed_demo_accounts(self):
+        # Reserved classroom identities always match the displayed credentials.
+        # Other accounts, bookings, tickets and audit records are preserved.
+        with self.conn() as c:
+            c.execute('BEGIN IMMEDIATE')
+            for username,role in [('admin','admin'),('staff','staff')]:
+                existing=c.execute('SELECT salt,password_hash,role FROM users WHERE username=?',(username,)).fetchone()
+                if existing and existing['role']==role:
+                    try:
+                        if hmac.compare_digest(self._hash('1234',existing['salt']),existing['password_hash']):continue
+                    except (ValueError,TypeError):pass
+                salt=secrets.token_hex(16)
+                c.execute('INSERT INTO users(username,salt,password_hash,role) VALUES(?,?,?,?) ON CONFLICT(username) DO UPDATE SET salt=excluded.salt,password_hash=excluded.password_hash,role=excluded.role',(username,salt,self._hash('1234',salt),role))
     def login(self,username,password):
+        username=username.strip()
+        if username.lower() in ('admin','staff'):
+            username=username.lower()
+            password=password.strip()
         with self.conn() as c:
             r=c.execute('SELECT * FROM users WHERE username=?',(username,)).fetchone()
         if not r:return None
         if not hmac.compare_digest(self._hash(password,r['salt']),r['password_hash']):return None
         return {'username':r['username'],'role':r['role']}
+    def booking_report(self):
+        # One record per reservation, without the dashboard's 150-row cap.
+        with self.conn() as c:
+            return [dict(r) for r in c.execute("""SELECT b.reference,b.name,b.phone,b.checkin,b.checkout,b.stay_id,b.units,b.guests,b.total_sen,b.status,b.created_at,
+                (SELECT COUNT(*) FROM tickets t WHERE t.booking_id=b.id AND t.used_at IS NOT NULL) AS admitted
+                FROM bookings b ORDER BY b.checkin DESC,b.id DESC""")]
     def availability(self,start,end):
         # Report the minimum remaining stock across *each* night in the visit.
         from catalog import check_dates
@@ -98,6 +121,15 @@ class Repository:
         start=payload.get('checkin');end=payload.get('checkout')
         price=quote(sid,units,guests,start,end,payload.get('rentals',{}),payload.get('meals',{}))
         reference='SUM-'+secrets.token_hex(5).upper()
+        from people import Visitor
+        from accommodations import Rooms,Tents
+        from booking import Booking
+        item=STAYS[sid]
+        accommodation=Rooms(sid,item.name,item.price_sen/100,item.capacity,True) if sid in ('glamp','room','hostel') else Tents(sid,item.name,item.price_sen/100,item.capacity,item.tag)
+        visitor=Visitor(reference,name,'',phone,guests,'')
+        booking=Booking(reference,visitor,accommodation,price['nights'],guests)
+        visitor.place_booking(booking)
+        reference=booking.booking_id;name=booking.visitor.full_name
         status='AWAITING_DEMO_PAYMENT' if pay=='digital_demo' else 'AWAITING_COUNTER_PAYMENT'
         c=self.conn()
         try:
@@ -146,8 +178,11 @@ class Repository:
             b=c.execute('SELECT * FROM bookings WHERE reference=?',(reference,)).fetchone()
             if not b:raise BookingError('Booking reference not found.')
             if b['status']!=required:raise BookingError('This booking is not awaiting the selected payment method.')
+            from payment import BankTransfer,Cash
+            payment=BankTransfer(reference,b['total_sen'],'DEMO-'+reference) if final=='PAID_DIGITAL_DEMO' else Cash(reference,b['total_sen'],b['total_sen'])
+            receipt=payment.process_payment()
             c.execute('UPDATE bookings SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?',(final,b['id']))
-            c.execute('INSERT INTO audits(kind,reference,username,detail) VALUES(?,?,?,?)',('PAID_DEMO',reference,actor,final))
+            c.execute('INSERT INTO audits(kind,reference,username,detail) VALUES(?,?,?,?)',('PAID_DEMO',reference,actor,json.dumps(receipt)))
             c.commit()
         except Exception:c.rollback();raise
         finally:c.close()
@@ -174,16 +209,16 @@ class Repository:
         c=self.conn()
         try:
             c.execute('BEGIN IMMEDIATE')
-            t=c.execute('SELECT t.id,b.reference,b.checkin,b.checkout,b.status,t.used_at FROM tickets t JOIN bookings b ON b.id=t.booking_id WHERE t.secret=?',(secret,)).fetchone()
+            t=c.execute('SELECT t.id,t.guest_no,b.reference,b.checkin,b.checkout,b.status,t.used_at FROM tickets t JOIN bookings b ON b.id=t.booking_id WHERE t.secret=?',(secret,)).fetchone()
             if not t:raise BookingError('Unknown ticket QR code.')
             if t['status'] not in ('PAID_DIGITAL_DEMO','PAID_COUNTER_DEMO'):raise BookingError('Payment has not been confirmed.')
             if t['used_at']:raise BookingError('ALREADY_USED: this admission has been redeemed.')
             if not t['checkin']<=date.today().isoformat()<t['checkout']:raise BookingError('This ticket is not valid for today.')
             cur=c.execute('UPDATE tickets SET used_at=CURRENT_TIMESTAMP,used_by=? WHERE id=? AND used_at IS NULL',(staff,t['id']))
             if cur.rowcount!=1:raise BookingError('ALREADY_USED: admission was just redeemed.')
-            c.execute('INSERT INTO audits(kind,reference,username) VALUES(?,?,?)',('REDEEMED',t['reference'],staff))
+            c.execute('INSERT INTO audits(kind,reference,username,detail) VALUES(?,?,?,?)',('REDEEMED',t['reference'],staff,'Guest '+str(t['guest_no'])))
             c.commit()
-            return {'status':'REDEEMED','reference':t['reference'],'staff':staff}
+            return {'status':'REDEEMED','reference':t['reference'],'staff':staff,'guest_no':t['guest_no']}
         except Exception:c.rollback();raise
         finally:c.close()
     def cancel(self,reference,staff):
@@ -196,5 +231,6 @@ class Repository:
             rs=c.execute('SELECT reference,name,checkin,checkout,stay_id,units,guests,total_sen,status,created_at FROM bookings ORDER BY id DESC LIMIT 150').fetchall()
             stats=c.execute('SELECT COUNT(*) total, COALESCE(SUM(guests),0) guests FROM bookings WHERE status != "CANCELLED"').fetchone()
             used=c.execute('SELECT COUNT(*) AS n FROM tickets WHERE used_at IS NOT NULL').fetchone()['n']
-            audits=[dict(x) for x in c.execute('SELECT kind,reference,username,created_at FROM audits ORDER BY id DESC LIMIT 25')]
-            return {'bookings':[dict(x) for x in rs],'stats':dict(stats),'redeemed':used,'audit':audits}
+            audits=[dict(x) for x in c.execute('SELECT kind,reference,username,detail,created_at FROM audits ORDER BY id DESC LIMIT 25')]
+            scans=[dict(x) for x in c.execute('SELECT b.reference,b.name,t.guest_no,b.guests,t.used_at,t.used_by,t.secret FROM tickets t JOIN bookings b ON b.id=t.booking_id WHERE t.used_at IS NOT NULL ORDER BY t.used_at DESC,t.id DESC LIMIT 150')]
+            return {'bookings':[dict(x) for x in rs],'stats':dict(stats),'redeemed':used,'audit':audits,'scans':scans}
