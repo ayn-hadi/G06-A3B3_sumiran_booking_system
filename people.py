@@ -1,3 +1,8 @@
+try:
+    from exceptions import InvalidBookingInputError
+except ImportError:
+    InvalidBookingInputError = ValueError
+
 
 class Visitor:  # [R1] Visitor class
     """Represent a visitor at Sumiran Eco Camp."""
@@ -22,7 +27,7 @@ class Visitor:  # [R1] Visitor class
     @group_size.setter
     def group_size(self, value):
         if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
-            raise ValueError("Group size must be a positive whole number.")
+            raise InvalidBookingInputError("Group size must be a positive whole number.")
         self._group_size = value
 
     def display_info(self):
@@ -58,7 +63,7 @@ class Staff:  # [R1] Staff class
     @passcode.setter
     def passcode(self, value):
         if not (isinstance(value, str) and value.isdigit() and len(value) == 4):
-            raise ValueError("Passcode must be a 4-digit number.")
+            raise InvalidBookingInputError("Passcode must be a 4-digit number.")
         self._passcode = value
 
     def login(self):
