@@ -13,7 +13,7 @@
 - **Payment methods:** simulated digital approval OR pay-at-counter pending staff confirmation.
 - **QR:** individual QR per guest, web URL opened by phone camera; status view, staff-only one-time redemption.
 - **Guest wallet:** retrieve using reference and last four digits of phone, no compulsory email.
-- **Staff/admin:** password setup required, counter confirmation, booking dashboard and one-time gate check; admins may cancel reservations.
+- **Staff/admin:** classroom accounts admin / 1234 and staff / 1234, counter confirmation, booking dashboard and one-time gate check; admins may cancel reservations.
 - **Field guide:** six chapters, optional browser narration, official information links and map directions.
 - **Main entry point** `main.py`, Windows launcher, Mac/Linux script and Jupyter Notebook launcher.
 
@@ -32,12 +32,10 @@ The site has a **Real Photos** gallery showing only genuine Sumiran photographs 
 
 ## Start in Windows
 
-Extract the entire folder. Double-click `START_WINDOWS_CHROME.bat`, or use the Terminal:
+Extract the entire folder. Follow `START_WINDOWS_CHROME.txt`, or use the Terminal:
 
 ```bash
 python -m pip install -r requirements.txt
-python main.py --setup-admin
-python main.py --setup-staff
 python main.py --lan
 ```
 
@@ -45,7 +43,7 @@ Chrome opens automatically; if needed, open `http://127.0.0.1:8732` manually. Us
 
 ### Private accounts
 
-Run `python main.py --setup-staff` and `python main.py --setup-admin` to choose account names and passwords of at least 12 characters. No preset passwords are included. Do not upload your local SQLite data file with real personal details.
+Run `python main.py --setup-staff` and `python main.py --setup-admin` to choose account names and passwords of at least 12 characters. The classroom server checks the reserved admin / 1234 and staff / 1234 accounts on every startup, correcting older passwords or roles. Use other usernames for custom credentials. Do not expose this demonstration to the public internet. Do not upload your local SQLite data file with real personal details.
 
 ### Jupyter launch
 
@@ -58,7 +56,7 @@ Open `Sumiran_Jupyter_Launcher.ipynb`, run the install cell and launch cell. The
 3. Enter a **fictional test name and phone** for classroom demonstrations.
 4. Select digital demo and confirm. In *My QR Pass*, choose **Complete demo digital payment**.
 5. Each guest receives an individual QR image and webpage. Save it or scan with the phone's standard Camera app.
-6. Staff sign in, paste the QR webpage URL or token in **Validate & Redeem**, and confirm the payment/date/entry status.
+6. Staff sign in, open the scanned guest page and select **Staff: verify & record admission**, or paste the QR webpage URL in **Verify guest pass**, then confirm admission.
 7. Second redemption is refused as `ALREADY_USED`. The pass is valid for check-in dates only.
 8. Try **Pay at counter**: the pass remains pending until signed-in staff record the simulated counter payment.
 
@@ -87,3 +85,8 @@ python -m unittest discover -s tests -v
 ```
 
 This prototype is for teaching software development, not for collecting real bookings or money. A production version would require official consent, approved price/stock feeds, live payment integration, user privacy review, proper session management, HTTPS and real camera testing.
+
+## V3 enhancements
+Dedicated source-linked OOP Tour (20 class declarations, 13 domain/catalog, 4 exceptions, 3 infrastructure), staff scan preview and admission receipt history, PDF receipt with LAN QR, responsive header and mobile guest pass. See START_HERE.txt and docs/V3_QA.md.
+
+V4: Both admin and staff can choose Staff desk > Download customer booking list (PDF). The export includes every booking, contact number, dates, accommodation, guest and admission counts, total and status. Keep the file private. An expired session returns to sign-in. The two demo accounts accept surrounding spaces and username case differences; incorrect passwords are rejected.
