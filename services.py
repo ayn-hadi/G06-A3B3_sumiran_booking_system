@@ -1,3 +1,8 @@
+try:
+    from exceptions import InvalidBookingInputError
+except ImportError:
+    InvalidBookingInputError = ValueError
+
 
 class CampActivities:  # [R1] Camp activity class
     """Represent an activity offered at Sumiran Eco Camp."""
@@ -20,7 +25,7 @@ class CampActivities:  # [R1] Camp activity class
     @price_per_pax.setter
     def price_per_pax(self, value):
         if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
-            raise ValueError("Activity price must be a non-negative number.")
+            raise InvalidBookingInputError("Activity price must be a non-negative number.")
         self._price_per_pax = float(value)
 
     def display_activity(self):
@@ -62,7 +67,7 @@ class DiningOrder:  # [R1] Dining order class
     @price.setter
     def price(self, value):
         if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
-            raise ValueError("Dining price must be a non-negative number.")
+            raise InvalidBookingInputError("Dining price must be a non-negative number.")
         self._price = float(value)
 
     def display_menu(self):
