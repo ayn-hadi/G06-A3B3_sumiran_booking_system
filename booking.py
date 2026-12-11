@@ -1,14 +1,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, ClassVar
 
 from exceptions import BookingConflictError, InvalidBookingInputError
 
 @dataclass
 class Booking:  # [R1] Class & object representing a camp reservation
 
-    total_bookings: int = field(default=0, init=False, repr=False)  # [R2] Class attribute counter
+    total_bookings: ClassVar[int] = 0  # [R2] Class attribute counter
 
     booking_id: str
     visitor: Any
