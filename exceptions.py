@@ -8,3 +8,5 @@ class InvalidBookingInputError(SumiranG06Error):
 
 class BookingConflictError(SumiranG06Error):
     """Raised when a booking state or availability conflict occurs."""
+
+    
